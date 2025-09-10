@@ -1,0 +1,249 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>employeeWebAPI</name>
+    </assembly>
+    <members>
+        <member name="T:OfimaiaAPI.Attributes.JwtAuthorizeAttribute">
+            <summary>
+            Atributo para autorización JWT con roles específicos
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Attributes.RequireAdminAttribute">
+            <summary>
+            Atributo específico para requerir rol de administrador
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Attributes.RequireManagerAttribute">
+            <summary>
+            Atributo específico para requerir rol de manager o superior
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Attributes.RequireAuthAttribute">
+            <summary>
+            Atributo para cualquier usuario autenticado (sin restricción de rol)
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.DepartmentController.GetAllDepartments">
+            <summary>
+            Obtener todos los departamentos
+            </summary>
+            <returns>Lista completa de departamentos con todos sus campos</returns>
+            <response code="200">Retorna la lista de departamentos</response>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetPublicData">
+            <summary>
+            Endpoint público - no requiere autenticación
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetProtectedData">
+            <summary>
+            Endpoint que requiere cualquier usuario autenticado
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetAdminData">
+            <summary>
+            Endpoint que requiere rol de administrador
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetManagerData">
+            <summary>
+            Endpoint que requiere rol de manager o superior
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetCustomRoleData">
+            <summary>
+            Endpoint con roles específicos personalizados
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetWithManualCheck">
+            <summary>
+            Endpoint que verifica permisos manualmente
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetTokenInfo">
+            <summary>
+            Endpoint que muestra información del token
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Controllers.ExampleJwtController.GetResource(System.String)">
+            <summary>
+            Endpoint para verificar acceso a recurso específico
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Extensions.ControllerExtensions">
+            <summary>
+            Extensiones para controladores para facilitar el acceso a información del usuario JWT
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.GetCurrentUserId(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Obtiene el ID del usuario actual desde el contexto JWT
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.GetCurrentUserEmail(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Obtiene el email del usuario actual desde el contexto JWT
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.GetCurrentUserRole(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Obtiene el rol del usuario actual desde el contexto JWT
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.GetCurrentUserInfo(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Obtiene la información completa del usuario actual desde el contexto JWT
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.HasRole(Microsoft.AspNetCore.Mvc.ControllerBase,System.String)">
+            <summary>
+            Verifica si el usuario actual tiene un rol específico
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.HasAnyRole(Microsoft.AspNetCore.Mvc.ControllerBase,System.String[])">
+            <summary>
+            Verifica si el usuario actual tiene alguno de los roles especificados
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.IsAdmin(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Verifica si el usuario actual es administrador
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.IsManagerOrAbove(Microsoft.AspNetCore.Mvc.ControllerBase)">
+            <summary>
+            Verifica si el usuario actual es manager o superior
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.CanAccessResource(Microsoft.AspNetCore.Mvc.ControllerBase,System.String)">
+            <summary>
+            Verifica si el usuario actual puede acceder a un recurso específico
+            (es el propietario del recurso o es administrador)
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.AccessDenied(Microsoft.AspNetCore.Mvc.ControllerBase,System.String)">
+            <summary>
+            Obtiene un resultado de acceso denegado estandarizado
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Extensions.ControllerExtensions.Unauthorized(Microsoft.AspNetCore.Mvc.ControllerBase,System.String)">
+            <summary>
+            Obtiene un resultado de no autorizado estandarizado
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Middleware.JwtAuthorizationMiddlewareExtensions">
+            <summary>
+            Extensión para registrar el middleware JWT
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Models.DTOs.CreateDepartmentDto">
+            <summary>
+            DTO para crear un nuevo departamento
+            </summary>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.CreateDepartmentDto.Name">
+            <summary>
+            Nombre del departamento
+            </summary>
+            <example>Recursos Humanos</example>
+        </member>
+        <member name="T:OfimaiaAPI.Models.DTOs.UpdateDepartmentDto">
+            <summary>
+            DTO para actualizar un departamento existente
+            </summary>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.UpdateDepartmentDto.Name">
+            <summary>
+            Nombre del departamento
+            </summary>
+            <example>Recursos Humanos</example>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.UpdateDepartmentDto.IsActive">
+            <summary>
+            Estado activo del departamento
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="T:OfimaiaAPI.Models.DTOs.DepartmentResponseDto">
+            <summary>
+            Respuesta completa del departamento con todos los campos
+            </summary>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.DepartmentResponseDto.Id">
+            <summary>
+            ID único del departamento
+            </summary>
+            <example>1</example>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.DepartmentResponseDto.Name">
+            <summary>
+            Nombre del departamento
+            </summary>
+            <example>Recursos Humanos</example>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.DepartmentResponseDto.IsActive">
+            <summary>
+            Indica si el departamento está activo
+            </summary>
+            <example>true</example>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.DepartmentResponseDto.CreatedAt">
+            <summary>
+            Fecha de creación del departamento
+            </summary>
+            <example>2025-01-10T10:30:00Z</example>
+        </member>
+        <member name="P:OfimaiaAPI.Models.DTOs.DepartmentResponseDto.EmployeeCount">
+            <summary>
+            Número de empleados asignados al departamento
+            </summary>
+            <example>5</example>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.ExtractTokenFromHeader(Microsoft.AspNetCore.Http.HttpContext)">
+            <summary>
+            Extrae el token JWT del header Authorization
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.HasRole(System.Security.Claims.ClaimsPrincipal,System.String)">
+            <summary>
+            Valida si el usuario tiene el rol requerido
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.HasAnyRole(System.Security.Claims.ClaimsPrincipal,System.String[])">
+            <summary>
+            Valida si el usuario tiene alguno de los roles requeridos
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.GetUserInfo(System.String)">
+            <summary>
+            Obtiene información del usuario desde el token
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.IsTokenNearExpiration(System.String)">
+            <summary>
+            Verifica si el token está próximo a expirar (dentro de los próximos 30 minutos)
+            </summary>
+        </member>
+        <member name="M:OfimaiaAPI.Services.JwtAuthorizationService.GetTokenRemainingMinutes(System.String)">
+            <summary>
+            Obtiene el tiempo restante del token en minutos
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Services.UserTokenInfo">
+            <summary>
+            Información del usuario extraída del token JWT
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Services.RequireRoleAttribute">
+            <summary>
+            Atributo personalizado para requerir roles específicos
+            </summary>
+        </member>
+        <member name="T:OfimaiaAPI.Services.RequireRoleHandler">
+            <summary>
+            Handler para el atributo RequireRole
+            </summary>
+        </member>
+    </members>
+</doc>
